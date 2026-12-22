@@ -1,6 +1,6 @@
 # BUBBLEGUM
 
-Two small combat robots that fight as one team. We came second in the Open Division of the Cambodian Combat Robotics League in May 2026.
+Two small combat robots that fight as one team. We came second in the Open Division of the Cambodian Combat Robotics League in May 2026. (sorry for low quality footage)
 
 <img src="photos/match-dragon-bot.webp" alt="The orange BUBBLEGUM robot pushes Dragon Bot into the pit" width="800">
 
