@@ -2,9 +2,9 @@
 
 Two small combat robots that fight as one team. We came second in the Open Division of the Cambodian Combat Robotics League in May 2026.
 
-<img src="photos/self-right.gif" alt="BUBBLEGUM drives in upside down, rolls itself over with its arm and drives off" width="620">
+<img src="photos/match-dragon-bot.webp" alt="The orange BUBBLEGUM robot pushes Dragon Bot into the pit" width="800">
 
-*Self-righting test*
+*Match against Dragon Bot, May 2026*
 
 ## How it changed
 
@@ -44,8 +44,8 @@ Both bodies are 3D printed in hard white plastic. With the wheels, each robot is
 I designed version 3 for Robot Rumble Season 5 in December. The fingers on version 2 only cover the front. On version 3 they go all the way round: 24 on each side, from the arm around the corner and back to the wheel, and a low comb along the back.
 
 <p>
-  <img src="photos/version-3.jpg" alt="Version 3 from above with the lid off. Blue fingers run around the front corners and back to both wheels" width="440">
-  <img src="photos/version-3-fingers.jpg" alt="Close-up of the fingers held in their carrier" width="385">
+  <img src="photos/version-3.jpg" alt="Version 3 from above with the lid off. Blue fingers run around the front corners and back to both wheels" width="450">
+  <img src="photos/version-3-fingers.jpg" alt="Close-up of the fingers held in their carrier" width="368">
 </p>
 
 *Left: version 3, lid off. Right: fingers in the carrier.*
@@ -71,7 +71,7 @@ It fought on 9 December 2026. The parts are in [cad/version-3](cad/version-3) as
 | 2 geared DC motors | Drive |
 | Servo | Moves the arm |
 | 3S battery | Powers everything |
-| Surpass Hobby ESC | Only used for its 8.4 V output, which feeds the receiver and the servo |
+| Surpass Hobby ESC | Its 8.4 V output feeds the receiver and the servo |
 | 5 V buck converter | Feeds the ESP32 |
 
 <img src="photos/inside.jpg" alt="The real inside of one robot: receiver, two motor drivers between the motors, battery at the front and a lot of red and purple wire. The servo is out, on the left" width="720">
@@ -87,7 +87,7 @@ It fought on 9 December 2026. The parts are in [cad/version-3](cad/version-3) as
 | Left stick, up and down | The arm |
 | Left stick, sideways trim | Self-righting on or off |
 
-Two motors are never exactly equal, so the robot curves when you push the stick straight forward. While the steering stick is centred, the code uses the gyro to hold the heading and gives a bit more power to the slower side. As soon as I steer, the gyro lets go.
+Two motors are never exactly equal, so the robot curves when you push the stick straight forward. While the steering stick is centred, the code uses the gyro to hold the heading and gives a bit more power to the slower side. Moving the stick switches this off.
 
 If the robot gets flipped, forward becomes backward. The code sees gravity pointing the wrong way and swaps the throttle, so I can keep driving upside down. If it stays upside down for 3 seconds and I haven't touched the arm, the arm pushes by itself, pulls back, and tries again up to 5 times.
 
@@ -141,7 +141,7 @@ Cambodian Combat Robotics League, Open Division, 23 May 2026. We won 4 of our 5 
 - [data](data): the recorded runs and the two scripts that draw the graphs
 - [photos](photos): photos and CAD pictures
 
-The code started in April 2026 with small test programs for the radio, gyro and motors. The robots fought in May with an earlier version, and this is the one from December 2026.
+This is the December 2026 version of the code. The robots fought in May with an earlier one.
 
 ## Further improvements
 
@@ -152,5 +152,7 @@ The code started in April 2026 with small test programs for the radio, gyro and 
 ## Credits
 
 We were a team of three, and I was the lead programmer and builder. I did the ESP32 code, the wiring, the 3D printing and the repairs between matches, and put both robots together with a teammate. Our captain designed version 1 in Fusion 360, starting from the CAD of the [SSP robot kit](https://justcuzrobotics.com/) by Just 'Cuz Robotics. The lifting arm comes from that kit. The captain and I designed version 2 together, and version 3 is my design. The CAD pictures show those models with the wheels, motors and boards added.
+
+The match clip is from the league's livestream.
 
 Libraries: [MPU6050](https://github.com/electroniccats/mpu6050) by Electronic Cats and [ESP32Servo](https://github.com/madhephaestus/ESP32Servo).
