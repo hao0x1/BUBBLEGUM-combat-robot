@@ -87,11 +87,11 @@ The weight limit is 1,640 g. It fought on 9 December 2026. The parts are in [cad
 
 The fingers get under the other robot, and the arm lifts it. One servo labelled 60 kg turns the arm, which means 60 kg·cm of torque.
 
-<img src="photos/arm-lift.png" alt="The version 3 arm from above, and below it a graph of the load the servo can hold: 7.8 kg at the end of the printed arm and 5.0 kg at the tips" width="640">
+<img src="photos/arm-lift.png" alt="The version 3 arm from above, and below it a graph of the load the servo can hold: 7.2 kg at the end of the printed arm, 8.3 cm out, and 4.7 kg at the tips, 12.7 cm out" width="640">
 
-*Version 3 arm and the load it can hold, by calculation*
+*Version 3 arm from above and the load it can hold, by calculation. Dashed: one side of a 3 kg robot*
 
-The longer the arm, the less it lifts: 60 kg at 1 cm from the axis is only 5 kg at the tips, 12 cm out. Lifting one side of a 3 kg robot takes about 1.5 kg, so there was force to spare, and I traded some of it for reach. On version 3 the arm is 7 mm longer. That costs about 0.3 kg of lift, and the tips now end 98.9 mm in front of the body, just inside the league's 100 mm limit.
+The longer the arm, the less it lifts: 60 kg at 1 cm from the axis is only 4.7 kg at the tips, 12.7 cm out. Lifting one side of a 3 kg robot takes about 1.5 kg, so there was force to spare, and I traded some of it for reach. On version 3 the arm is 7 mm longer. That costs about 0.3 kg of lift, and the tips now end 98.9 mm in front of the body, just inside the league's 100 mm limit.
 
 | Problem | Fix |
 | --- | --- |
