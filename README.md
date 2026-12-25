@@ -116,7 +116,7 @@ I logged the robot ten times a second while it drove forward, in reverse and in 
 
 | Problem | Cause | Fix |
 | --- | --- | --- |
-| 28 degrees off course after 5 seconds of reverse | The code took vibration for a hit and dropped the heading | A filter in the gyro chip, and one bump no longer cancels the heading |
+| 29 degrees off course after 5 seconds of reverse | The code took vibration for a hit and dropped the heading | A filter in the gyro chip, and one bump no longer cancels the heading |
 | Fast right turns all read 176 deg/s | Gyro range too small | Range raised from ±250 to ±1000 deg/s |
 | The gyro's help was cancelled out in reverse | A fixed steering correction pushed the opposite way | Fixed correction set to zero in reverse |
 | Motors held to 70% power | One L298N driver for both motors, kept low to stay cool | A BTS7960 for each motor |

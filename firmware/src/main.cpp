@@ -74,7 +74,7 @@
 #endif
 
 #if BOT_PROFILE == 1
-// BOT 1 - the one in data/tuning-capture.csv
+// BOT 1
 static const int RIGHT_EN_PIN   = 10;
 static const int RIGHT_RPWM_PIN = 11;
 static const int RIGHT_LPWM_PIN = 12;
@@ -224,8 +224,8 @@ static const float GYRO_CORRECTION_SLEW_PER_SEC = 1.25f;
 // Added to the turn command while driving straight. Positive turns the nose RIGHT.
 // FORWARD: positive corrects a drift to the left; negative corrects a drift to the right.
 static const float STRAIGHT_DRIFT_TRIM_FWD = 0.024f;
-// REVERSE: old code used -0.024 here (mirrored forward trim). The reverse run in
-// data/tuning-capture.csv shows the gyro fighting that the whole run: with the trim removed
+// REVERSE: the logged run used -0.020 here (mirrored forward trim). The log shows the
+// gyro fighting that the whole run: with the trim removed
 // the bot needs ~0.000. If the nose still swings RIGHT while reversing, go
 // -0.005; if it swings LEFT, go +0.005.
 static const float STRAIGHT_DRIFT_TRIM_REV = 0.000f;
