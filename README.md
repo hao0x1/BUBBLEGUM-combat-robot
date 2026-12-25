@@ -56,7 +56,7 @@ I designed version 3 for Robot Rumble Season 5 in December. The fingers on versi
 
 Every finger is a separate piece in flexible TPU. It slots into a PLA carrier that is screwed to the wall of the robot, and a cap screws down on top to hold the whole row.
 
-It fought on 9 December 2026. The parts are in [cad/version-3](cad/version-3) as STL and STEP files.
+The weight limit is 1,640 g. With the battery, wheels and front fingers on, it weighed 1,435 g. It fought on 9 December 2026. The parts are in [cad/version-3](cad/version-3) as STL and STEP files.
 
 ## Inside version 2
 
@@ -69,7 +69,7 @@ It fought on 9 December 2026. The parts are in [cad/version-3](cad/version-3) as
 | FlySky FS-iA6B receiver | Gets the sticks from the transmitter over iBUS |
 | 2 x BTS7960 (IBT-2) | One motor driver for each wheel |
 | 2 geared DC motors | Drive |
-| Servo | Moves the arm |
+| 60 kg servo | Moves the arm |
 | 3S battery | Powers everything |
 | Surpass Hobby ESC | Its 8.4 V output feeds the receiver and the servo |
 | 5 V buck converter | Feeds the ESP32 |
@@ -77,6 +77,23 @@ It fought on 9 December 2026. The parts are in [cad/version-3](cad/version-3) as
 <img src="photos/inside.jpg" alt="The real inside of one robot: receiver, two motor drivers between the motors, battery at the front and a lot of red and purple wire. The servo is out, on the left" width="720">
 
 *Version 2, lid off*
+
+## The lifting arm
+
+The fingers get under the other robot, and the arm lifts it. One servo labelled 60 kg turns the arm, which means 60 kg·cm of torque.
+
+<img src="photos/arm-lift.png" alt="The version 3 arm from above, and below it a graph of the load the servo can hold: 7.8 kg at the end of the printed arm and 5.0 kg at the tips" width="640">
+
+*Version 3 arm and the load it can hold, by calculation*
+
+The longer the arm, the less it lifts: 60 kg at 1 cm from the axis is only 5 kg at the tips, 12 cm out. Lifting one side of a 3 kg robot takes about 1.5 kg, so there was force to spare, and I traded some of it for reach. On version 3 the arm is 7 mm longer. That costs about 0.3 kg of lift, and the tips now end 98.9 mm in front of the body, just inside the league's 100 mm limit.
+
+| Problem | Fix |
+| --- | --- |
+| Our first plan had two servos on one arm, which push against each other and overheat | One strong servo |
+| On our 2025 robot the servo got its power through the receiver, and the voltage sagged under load | A separate 8.4 V supply for the servo |
+| A receiver channel only turns the servo about 90 degrees | The ESP32 reads the stick and sends wider pulses, for the full 180 |
+| Getting back up after a flip | The arm turns 162 degrees, and the robot tips back onto its wheels at 158 |
 
 ## How it drives
 
@@ -95,37 +112,18 @@ If the radio drops out for a moment, it keeps the last command for 350 ms. After
 
 ## Making it drive straight
 
-I logged the robot ten times a second in four short runs: forward, reverse, and a turn each way. The logs showed three problems.
+I logged the robot ten times a second while it drove forward, in reverse and in turns, and fixed what the logs showed.
 
-### The gyro ran out of range
-
-Left turns read normally. Right turns went flat at 176 deg/s.
-
-![Turn rate against time. The right turn goes flat at 176 degrees per second, the left turn does not](photos/gyro-clipping.png)
-
-The sensor was set to ±250 deg/s and reads 74 deg/s standing still, which leaves only 176 deg/s in one direction. I changed the range to ±1000 deg/s.
-
-### Vibration cancelled the heading
-
-Over five seconds the robot stayed within 10 degrees going forward, but ended up 28 degrees off in reverse.
-
-![How far the robot turned while driving straight. Reverse swings away twice, both times while the gyro help was off](photos/straight-line.png)
-
-Both big swings happened while the gyro help was off. The code read a shake or a jerk as a hit and dropped the heading. A filter in the gyro chip now takes the vibration out, and one bump no longer cancels the heading.
-
-### Two corrections cancelled out in reverse
-
-The steering also has a small fixed correction, because one side always pulls a little. In reverse it was -0.024, the mirror image of the forward value.
-
-![The gyro correction in reverse averages +0.022, almost the opposite of the fixed correction of -0.024](photos/reverse-correction.png)
-
-The gyro was adding +0.022 on average, so the two cancelled out. I set the fixed correction in reverse to zero.
-
-Two more changes made it quicker. Each motor now has its own BTS7960 instead of sharing one L298N, and going from stopped to full power takes about 100 ms instead of 250.
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| 28 degrees off course after 5 seconds of reverse | The code took vibration for a hit and dropped the heading | A filter in the gyro chip, and one bump no longer cancels the heading |
+| Fast right turns all read 176 deg/s | Gyro range too small | Range raised from ±250 to ±1000 deg/s |
+| The gyro's help was cancelled out in reverse | A fixed steering correction pushed the opposite way | Fixed correction set to zero in reverse |
+| Motors held to 70% power | One L298N driver for both motors, kept low to stay cool | A BTS7960 for each motor |
 
 ## Results
 
-Cambodian Combat Robotics League, Open Division, 23 May 2026. We won 4 of our 5 matches and finished second. In the semi-final we beat Bob The Builder by pushing it into the pit.
+Cambodian Combat Robotics League, Open Division, 23 May 2026. We won 4 of our 5 matches and finished second. In the semi-final we beat Bob The Builder by pushing it into the pit. The arm servo broke between two rounds, and I soldered in a new one in under ten minutes while they were already calling our team.
 
 <p>
   <img src="photos/trophy.jpg" alt="The 2nd place trophy for the Open Division" width="250">
@@ -138,7 +136,6 @@ Cambodian Combat Robotics League, Open Division, 23 May 2026. We won 4 of our 5 
 
 - [firmware](firmware): the code, a PlatformIO project. `pio run -e bot1 -t upload` for the first robot, `bot2` for the second. Only the pins are different.
 - [cad/version-3](cad/version-3): the fingers, carriers, caps and rear combs of version 3, as STL files and one STEP file
-- [data](data): the recorded runs and the two scripts that draw the graphs
 - [photos](photos): photos and CAD pictures
 
 This is the December 2026 version of the code. The robots fought in May with an earlier one.
@@ -146,7 +143,7 @@ This is the December 2026 version of the code. The robots fought in May with an 
 ## Further improvements
 
 - Four driven wheels, for more grip
-- A stronger servo for the arm
+- A brushless motor for the arm instead of a servo
 - Tidier wiring
 
 ## Credits
