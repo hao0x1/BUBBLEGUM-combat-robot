@@ -3,7 +3,7 @@
 // =====================================================================
 //
 // ONE source file for BOTH bots. Only the motor pins differ.
-//   pio run -e bot1 -t upload   -> BOT 1 (default, most likely)
+//   pio run -e bot1 -t upload   -> BOT 1 (default)
 //   pio run -e bot2 -t upload   -> BOT 2
 // Which bot is it? Look at the ESP32 pins:
 //   wires on GPIO14 + GPIO15 -> BOT 1
@@ -51,9 +51,9 @@
 //     Signal -> GPIO47
 //     GND    -> common GND
 //
-//   Optional ESP32-controlled servo:
+//   Arm servo:
 //     Signal -> GPIO13
-//     VCC    -> external 5V-6V BEC / receiver 5V rail
+//     VCC    -> 8.4V output of the ESC, shared with the receiver
 //     GND    -> common GND
 // =====================================================================
 
@@ -205,7 +205,7 @@ static const bool UPSIDE_DOWN_REVERSE_STEER = false;
 // on this chip (big zero offset), so fast turns and hits read wrong.
 static const uint8_t GYRO_FULL_SCALE = MPU6050_GYRO_FS_1000;
 static const float GYRO_LSB_PER_DPS = 32.8f;
-// 42 Hz on-chip filter removes motor/caster vibration spikes that used to
+// 42 Hz on-chip filter removes motor vibration spikes that used to
 // trip the jam detector and reset heading hold (mostly in reverse).
 static const uint8_t MPU_DLPF_MODE = MPU6050_DLPF_BW_42;
 
@@ -1582,7 +1582,7 @@ uint32_t calibrationCaptureDurationMs(CalibrationMode mode) {
 void printCalibrationGuide() {
     Serial.println();
     Serial.println("=== Guided Calibration ===");
-    Serial.println("Raw BB logging is OFF by default. Use it only if we need full detail.");
+    Serial.println("Raw BB logging is OFF by default. Use it only for full detail.");
     Serial.println("Type one command, then move the stick when prompted:");
     Serial.println("  f = forward straight capture, 5 seconds");
     Serial.println("  v = reverse straight capture, 5 seconds");
@@ -1590,7 +1590,7 @@ void printCalibrationGuide() {
     Serial.println("  r = right turn capture, 2.5 seconds");
     Serial.println("  q = cancel capture, b = toggle raw BB log");
     Serial.println("For f/v: keep steering centered and use about 50-80% throttle.");
-    Serial.println("Send me all CALTUNE/CALH/CALD/CALS lines plus what the bot physically did.");
+    Serial.println("Copy all CALTUNE/CALH/CALD/CALS lines and write down what the bot did.");
     Serial.println("==========================");
     Serial.println();
 }
@@ -1855,7 +1855,7 @@ void finishCalibration() {
     Serial.print((100.0f * (float)calibrationMpuStableSamples) / samples, 1);
     Serial.print(",jamDelta=");
     Serial.println(straightAssistJamRecoveries - calibrationStartJamCount);
-    Serial.println("# CAL DONE send CALTUNE/CALH/CALD/CALS lines and note physical drift left/right");
+    Serial.println("# CAL DONE copy the CALTUNE/CALH/CALD/CALS lines and note any drift left/right");
 
     calibrationMode = CAL_NONE;
     calibrationRecording = false;
