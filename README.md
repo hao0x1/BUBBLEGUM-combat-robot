@@ -108,7 +108,7 @@ Two motors are never exactly equal, so the robot curves when you push the stick 
 
 If the robot gets flipped, forward becomes backward. The code sees gravity pointing the wrong way and swaps the throttle, so I can keep driving upside down. If it stays upside down for 3 seconds and I haven't touched the arm, the arm pushes by itself, pulls back, and tries again up to 5 times.
 
-If the radio drops out for a moment, it keeps the last command for 350 ms. After that the motors turn off, and they stay off until the signal is back and the sticks are centred.
+If the radio drops out for a moment, it keeps the last command for 350 ms. After that the motors turn off, and they come back on when the signal returns. At power-on they stay off until the sticks are centred.
 
 ## Making it drive straight
 
