@@ -4,13 +4,13 @@ Two small combat robots that fight as one team. We came second in the Open Divis
 
 <img src="photos/match-dragon-bot.webp" alt="The BUBBLEGUM robot with the red wheels pushes Dragon Bot into the pit" width="800">
 
-*Match against Dragon Bot, May 2026*
+*Bubblegum 2 pushing Dragon Bot into the pit, May 2026. Footage: league livestream*
 
 ## How it changed
 
 ![CAD of the three versions side by side](photos/cad-three-versions.png)
 
-All three have two wheels at the back and a lifting arm in the middle. The front changed each time.
+All three have two wheels at the back and a lifting arm in the middle. The front changed each time. Version 1 is shown open and without its wheels.
 
 ### Version 1 (Bubblegum 1)
 
@@ -56,7 +56,7 @@ I designed version 3 for Robot Rumble Season 5 in December. The fingers on versi
 
 Every finger is a separate piece in flexible TPU. It slots into a PLA carrier that is screwed to the wall of the robot, and a cap screws down on top to hold the whole row.
 
-The weight limit is 1,640 g. It fought on 9 December 2026. The parts are in [cad/version-3](cad/version-3) as STL and STEP files.
+It fought on 9 December 2026, with a weight limit of 1,640 g. The fingers, carriers, caps and rear combs are in [cad/version-3](cad/version-3) as STL and STEP files.
 
 ## Inside version 2
 
@@ -152,7 +152,7 @@ This is the December 2026 version of the code. The robots fought in May with an 
 
 ## Credits
 
-We were a team of three, and I was the lead programmer and builder. I did the ESP32 code, the wiring, the 3D printing and the repairs between matches, and put both robots together with a teammate. Our captain designed version 1 in Fusion 360, starting from the CAD of the [SSP robot kit](https://justcuzrobotics.com/) by Just 'Cuz Robotics. The lifting arm comes from that kit. The captain and I designed version 2 together, and version 3 is my design. The CAD pictures show those models with the wheels, motors and boards added.
+We were a team of three, and I was the lead programmer and builder. I did the ESP32 code, the wiring, the 3D printing and the repairs between matches, and put both robots together with a teammate. Our captain designed version 1 in Fusion 360, starting from the CAD of the [SSP robot kit](https://justcuzrobotics.com/) by Just 'Cuz Robotics. The lifting arm comes from that kit. The captain and I designed version 2 together, and version 3 is my design. In the CAD pictures of versions 2 and 3 the wheels, motors and boards are added.
 
 The match clip is from the league's livestream. Part graphics in the wiring drawings: [Fritzing](https://fritzing.org), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), with parts by SparkFun and vanepp.
 
